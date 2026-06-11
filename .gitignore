@@ -1,0 +1,8 @@
+work/
+__pycache__/
+*.pyc
+outputs/*.zip
+*.pem
+*.key
+.env
+.DS_Store

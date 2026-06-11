@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Puzzle League</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <h1>Prompt Puzzle League</h1>
+            <p>Sales, Support, and HR prompt efficiency puzzles</p>
+          </div>
+        </div>
+
+        <div class="profile-strip" aria-label="Learning progress">
+          <div>
+            <span class="metric-label">Learning XP</span>
+            <strong id="totalXp">0</strong>
+          </div>
+          <div>
+            <span class="metric-label">Level</span>
+            <strong id="levelName">Clear Starter</strong>
+          </div>
+          <div>
+            <span class="metric-label">Ranking</span>
+            <strong id="overallRank">Unranked</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-grid">
+        <aside class="puzzle-rail" aria-label="Puzzle selection">
+          <div class="rail-head">
+            <div>
+              <h2>Puzzles</h2>
+              <p id="puzzleCount">9 available</p>
+            </div>
+            <div class="domain-tabs" role="tablist" aria-label="Domains">
+              <button class="domain-tab active" type="button" data-domain="All">All</button>
+              <button class="domain-tab" type="button" data-domain="Sales">Sales</button>
+              <button class="domain-tab" type="button" data-domain="Support">Support</button>
+              <button class="domain-tab" type="button" data-domain="HR">HR</button>
+            </div>
+          </div>
+          <div class="puzzle-list" id="puzzleList"></div>
+        </aside>
+
+        <section class="mission-surface" aria-label="Current puzzle">
+          <div class="mission-hero">
+            <div class="mission-copy">
+              <div class="mission-meta">
+                <span id="missionDomain">Sales</span>
+                <span id="missionDifficulty">Starter</span>
+                <span id="missionBudget">400 token budget</span>
+              </div>
+              <h2 id="missionTitle">Puzzle title</h2>
+              <p id="missionObjective">Puzzle objective</p>
+            </div>
+            <img
+              class="prompt-map"
+              src="assets/prompt-board.svg"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+
+          <section class="host-panel" aria-label="Game host guidance">
+            <div class="host-portrait" aria-hidden="true">
+              <img src="assets/coach-nova.png" alt="" />
+            </div>
+            <div class="host-dialogue">
+              <div class="host-name">
+                <span>Game Host</span>
+                Coach Nova
+              </div>
+              <p id="hostBubble">
+                Your goal is to solve the task with a clear prompt, low token spend, and as few AI turns as possible.
+              </p>
+            </div>
+          </section>
+
+          <div class="brief-grid">
+            <section class="brief-panel" aria-labelledby="detailsHeading">
+              <div class="panel-heading">
+                <h3 id="detailsHeading">Known Details</h3>
+                <span id="turnLimitPill">Target: 1 turn</span>
+              </div>
+              <ul id="contextList" class="context-list"></ul>
+            </section>
+
+            <section class="brief-panel" aria-labelledby="outputHeading">
+              <div class="panel-heading">
+                <h3 id="outputHeading">Required Output</h3>
+                <span id="completionStatus">Not scored</span>
+              </div>
+              <ul id="outputList" class="context-list"></ul>
+            </section>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="composer-panel" aria-label="Prompt console">
+              <div class="panel-heading">
+                <div>
+                  <h3>Prompt Console</h3>
+                  <span id="promptTokens">0 prompt tokens</span>
+                </div>
+                <div class="mini-meters" aria-label="Attempt counters">
+                  <span id="turnMeter">Turns 0</span>
+                  <span id="tokenMeter">Tokens 0</span>
+                </div>
+              </div>
+
+              <textarea
+                id="promptInput"
+                rows="10"
+                spellcheck="true"
+                placeholder="Write the prompt you would send to the AI..."
+              ></textarea>
+
+              <div class="action-row">
+                <button id="runPrompt" class="primary-action" type="button" title="Run prompt">
+                  <svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M5 3.5v9l7-4.5-7-4.5Z" />
+                  </svg>
+                  Run Prompt
+                </button>
+                <button id="lockScore" type="button" title="Lock score and claim XP">
+                  <svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M8 1.8 14.2 8 8 14.2 1.8 8 8 1.8Z" />
+                  </svg>
+                  Lock Score
+                </button>
+                <button id="resetAttempt" type="button" title="Reset this attempt">
+                  <svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M4.2 5.2A5 5 0 1 1 3 8.5h1.7A3.3 3.3 0 1 0 5.4 6.3H8V4.7H2.8V10H4.4V6.7c.1-.5.4-1 .8-1.5Z" />
+                  </svg>
+                  Reset
+                </button>
+              </div>
+
+              <div class="turn-log" id="turnLog" aria-live="polite"></div>
+            </section>
+
+            <section class="result-panel" aria-label="Scoring and response">
+              <div class="score-block">
+                <div class="score-ring" id="scoreRing" aria-label="Score">
+                  <strong id="scoreValue">--</strong>
+                  <span>/100</span>
+                </div>
+                <div class="score-copy">
+                  <h3 id="scoreTitle">Ready to solve</h3>
+                  <p id="scoreSummary">Scores reward useful output, fewer turns, lower token use, and strong prompt structure.</p>
+                </div>
+              </div>
+
+              <div class="score-breakdown" id="scoreBreakdown"></div>
+
+              <div class="ai-response">
+                <div class="panel-heading">
+                  <h3>AI Output</h3>
+                  <span id="responseBadge">Waiting</span>
+                </div>
+                <div id="aiResponse" class="response-body">
+                  The simulated AI response will appear after the first prompt.
+                </div>
+              </div>
+
+              <div class="hint-dock">
+                <div class="panel-heading">
+                  <h3>Hints</h3>
+                  <span id="hintPenalty">0 point cost</span>
+                </div>
+                <div class="hint-actions" id="hintActions"></div>
+                <div class="revealed-hints" id="revealedHints"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <aside class="ranking-rail" aria-label="Leaderboard and learning stats">
+          <section class="rank-panel">
+            <div class="panel-heading">
+              <h2>Leaderboard</h2>
+              <span id="rankPercentile">No run</span>
+            </div>
+            <div class="rank-callout">
+              <strong id="rankScore">--</strong>
+              <span id="rankCopy">Run a prompt to enter this puzzle board.</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList"></div>
+          </section>
+
+          <section class="rank-panel">
+            <div class="panel-heading">
+              <h2>Learning XP</h2>
+              <span id="xpAward">+0 XP</span>
+            </div>
+            <div class="xp-progress">
+              <div class="xp-bar">
+                <span id="xpFill"></span>
+              </div>
+              <p id="xpNext">250 XP to next level</p>
+            </div>
+            <div class="skill-bars" id="skillBars"></div>
+          </section>
+
+          <section class="rank-panel expert-panel">
+            <div class="panel-heading">
+              <h2>Expert Prompt</h2>
+              <span id="expertStatus">Locked</span>
+            </div>
+            <pre id="expertPrompt">Lock a scored attempt to reveal the expert prompt.</pre>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
